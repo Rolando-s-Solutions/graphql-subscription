@@ -1,0 +1,29 @@
+# GraphQL Schema para el servidor de subscriptions
+
+type Mensaje {
+  id: ID!
+  texto: String!
+  fecha: String!
+  usuario: String!
+}
+
+input MensajeInput {
+  texto: String!
+  usuario: String!
+}
+
+type Query {
+  hello: String!
+  mensajes: [Mensaje!]!
+  mensaje(id: ID!): Mensaje
+}
+
+type Mutation {
+  crearMensaje(input: MensajeInput!): Mensaje!
+  crearMensajesConRespuestas(input: MensajeInput!): [Mensaje!]!
+}
+
+type Subscription {
+  recibirMensajes(input: MensajeInput!): Mensaje!
+}
+
